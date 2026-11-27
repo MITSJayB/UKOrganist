@@ -260,7 +260,7 @@ const exists = (href) => {
   return fs.existsSync(f) && fs.statSync(f).isFile();
 };
 // Old trading name and company details must not come back now the business is a sole trader.
-const BANNED = [/441204913708/, /bandpencil/i, /\bTBC\b/i, /Lorem/i, /Tech Health/i, /\{\{/, /UK Organist/i, /Organist Limited/i, /company number/i, /16955057/, /\bJay Berry\b/];
+const BANNED = [/441204913708/, /\bTBC\b/i, /Lorem/i, /Tech Health/i, /\{\{/, /UK Organist/i, /Organist Limited/i, /company number/i, /16955057/, /\bJay Berry\b/];
 for (const rel of listFiles(OUT, ".html")) {
   const html = fs.readFileSync(path.join(OUT, rel), "utf8").replace(/<!--[\s\S]*?-->/g, "");
   for (const m of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
